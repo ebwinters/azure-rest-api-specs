@@ -43,7 +43,10 @@ op StorageOperation<
   ...ApiVersionHeader;
   ...RequestIdResponseHeader;
   ...ClientRequestIdHeader;
-}) | TError;
+}) | (TError & {
+  @header("x-ms-error-code")
+  errorCode: string;
+});
 
 /** Azure Storage Blob basic operation template */
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "Existing API. Storage API version parameter pre-dates current guidance."
@@ -56,7 +59,10 @@ op StorageOperationNoBody<
   ...ApiVersionHeader;
   ...RequestIdResponseHeader;
   ...ClientRequestIdHeader;
-}) | TError;
+}) | (TError & {
+  @header("x-ms-error-code")
+  errorCode: string;
+});
 
 #suppress "@azure-tools/typespec-azure-core/operation-missing-api-version" "Existing API. Storage API version parameter pre-dates current guidance."
 interface Service {
@@ -180,7 +186,10 @@ interface Service {
     ...ApiVersionHeader;
     ...RequestIdResponseHeader;
     ...ClientRequestIdHeader;
-  }) | Error;
+  }) | (Error & {
+    @header("x-ms-error-code")
+    errorCode: string;
+  });
 
   /** The Filter Blobs operation enables callers to list blobs across all containers whose tags match a given search expression. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API"
@@ -422,7 +431,10 @@ interface Container {
 
     ...RequestIdResponseHeader;
     ...ApiVersionHeader;
-  } & MultipartBodyParameter) | Error;
+  } & MultipartBodyParameter) | (Error & {
+    @header("x-ms-error-code")
+    errorCode: string;
+  });
 
   /** The Filter Blobs operation enables callers to list blobs in a container whose tags match a given search expression.  Filter blobs searches within the given container. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API"
@@ -759,7 +771,10 @@ interface Blob {
     ...StructuredBodyTypeResponseHeader;
     ...StructuredContentLengthResponseHeader;
     ...ApiVersionHeader;
-  }) | Error;
+  }) | (Error & {
+    @header("x-ms-error-code")
+    errorCode: string;
+  });
 
   /** The Get Properties operation returns all user-defined metadata, standard HTTP properties, and system properties for the blob. It does not return the content of the blob. */
   #suppress "@azure-tools/typespec-azure-core/use-standard-operations" "Existing API"
